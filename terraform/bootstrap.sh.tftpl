@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+dnf install -y docker
+systemctl enable --now docker
+aws ecr get-login-password --region '${region}' | docker login --username AWS --password-stdin '${registry}'
+docker pull '${image}'
+docker logout '${registry}'
+envfile=$(mktemp /run/journeo.XXXXXX)
+trap 'rm -f "$envfile"' EXIT
+aws secretsmanager get-secret-value --region '${region}' --secret-id '${secret_arn}' --query SecretString --output text |
+  python3 -c 'import json,sys
+s = json.load(sys.stdin)
+for k in ("MYSQL_USER", "MYSQL_PASS", "ACCESS_TOKEN_SECRET", "REFRESH_TOKEN_SECRET"):
+    v = s[k]
+    if not isinstance(v,str) or not v or any(c in v for c in "\r\n\0"): raise ValueError(k)
+    print(k+"="+v)' > "$envfile"
+docker run -d --name journeo --restart unless-stopped --env-file "$envfile" \
+  -e MYSQL_HOST='${db_host}' -e MYSQL_NAME=journeo -e MYSQL_TLS=rds -e KEEP_ALIVE_TIMEOUT=65000 \
+  -p 3000:3000 '${image}'
