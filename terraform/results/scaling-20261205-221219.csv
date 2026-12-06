@@ -1,0 +1,2 @@
+utc_time,group_cpu_pct,desired,in_service,healthy_targets,cpu_up_alarm,cpu_down_alarm
+2026-12-05T22:12:19Z,0.3,2,2,2,OK,ALARM
