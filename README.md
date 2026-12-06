@@ -4,9 +4,6 @@ Journeo is a full-stack trip planner (Next.js 14 + MySQL) that we built and depl
 
 **Live site:** https://d1qxoax1plg4vo.cloudfront.net (online only while the AWS stack is running)
 
-**Authors:** Aqib Shah (29008) and Sohaib Sohail (28994)
-**Course:** Parallel and Scalable Architecture
-
 | 51,927 logins | 2 → 4 → 2 servers | 53 → 107 logins/s | 1.6 s → 0.7 s |
 |:---:|:---:|:---:|:---:|
 | in a 12-minute, 100-user load test, **0 errors** | added and removed automatically by CloudWatch alarms | throughput as the group grew, about 27 per server | median login time on two servers vs four |
@@ -295,12 +292,3 @@ yarn dev
 | New servers would be throttled | T3 instances start with no CPU credits | Unlimited credit mode in the launch template |
 | No public address, but secure cookies need HTTPS | The load balancer is internal | CloudFront with a VPC origin and its default certificate |
 | `docker push` to ECR failed on Windows | The local Docker credential helper broke the ECR login | `push-image.ps1` pushes with a temporary config holding a fresh ECR token |
-
----
-
-## Authors
-
-- **Aqib Shah** (29008)
-- **Sohaib Sohail** (28994)
-
-Built for the *Parallel and Scalable Architecture* course.
