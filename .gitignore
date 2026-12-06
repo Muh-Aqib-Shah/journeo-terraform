@@ -1,0 +1,33 @@
+# Secrets and local configuration: never commit
+.env
+.env.*
+!.env.example
+*.pem
+# Demo account logins written by journeo/scripts/seed-demo.mjs
+journeo/scripts/results/seed-accounts.csv
+
+# Terraform state and plans describe the live stack (also in terraform/.gitignore)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+crash.log
+
+# Dependencies and build output
+node_modules/
+.next/
+*.tsbuildinfo
+__pycache__/
+
+# Report build intermediates (the font is kept so the report can be rebuilt)
+report/build/*
+!report/build/fonts/
+report/journeo-aws-report.html
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
